@@ -1,0 +1,122 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\ProjectScreen.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:UIEditorXAML\\ProjectScreen.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\ProjectScreen.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:UIEditorXAML\\ProjectScreen.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\MainWindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:UIEditorXAML\\MainWindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\App.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:UIEditorXAML\\App.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\App.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:UIEditorXAML\\App.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\MainWindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:UIEditorXAML\\MainWindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\App.xaml.cs",
+              "RelativeDocumentMoniker": "UIEditorXAML\\App.xaml.cs",
+              "ToolTip": "E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\App.xaml.cs",
+              "RelativeToolTip": "UIEditorXAML\\App.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T17:11:29.808Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ProjectScreen.xaml.cs",
+              "DocumentMoniker": "E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\ProjectScreen.xaml.cs",
+              "RelativeDocumentMoniker": "UIEditorXAML\\ProjectScreen.xaml.cs",
+              "ToolTip": "E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\ProjectScreen.xaml.cs",
+              "RelativeToolTip": "UIEditorXAML\\ProjectScreen.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T19:41:01.37Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "App.xaml",
+              "DocumentMoniker": "E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\App.xaml",
+              "RelativeDocumentMoniker": "UIEditorXAML\\App.xaml",
+              "ToolTip": "E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\App.xaml",
+              "RelativeToolTip": "UIEditorXAML\\App.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-04T17:35:54.312Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProjectScreen.xaml",
+              "DocumentMoniker": "E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\ProjectScreen.xaml",
+              "RelativeDocumentMoniker": "UIEditorXAML\\ProjectScreen.xaml",
+              "ToolTip": "E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\ProjectScreen.xaml",
+              "RelativeToolTip": "UIEditorXAML\\ProjectScreen.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-04T17:05:01.852Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "UIEditorXAML\\MainWindow.xaml",
+              "ToolTip": "E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\MainWindow.xaml",
+              "RelativeToolTip": "UIEditorXAML\\MainWindow.xaml",
+              "ViewState": "AgIAAE0CAAAAAAAAAAAYwGwCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-04T16:58:15.306Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "UIEditorXAML\\MainWindow.xaml.cs",
+              "ToolTip": "E:\\Projects\\4\u043A\u0443\u0440\u04411\u0441\u0435\u043C\\\u041B\u044E\u0434\u0438\u043D\u043D\u043E-\u043C\u0430\u0448\u0438\u043D\u043D\u0430 \u0432\u0437\u0430\u0454\u043C\u043E\u0434\u0456\u044F\\UIEditorXAML\\UIEditorXAML\\MainWindow.xaml.cs",
+              "RelativeToolTip": "UIEditorXAML\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAmwCIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T16:58:07.22Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

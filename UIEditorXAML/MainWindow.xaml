@@ -1,0 +1,620 @@
+﻿<Window x:Class="UIEditorXAML.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="UI Editor Prototype" Height="800" Width="1400"
+        Background="#1E1E1E">
+
+    <Grid>
+        <!-- Ресурси -->
+        <Grid.Resources>
+            <!-- Кольори -->
+            <SolidColorBrush x:Key="BackgroundDefaultColor" Color="#FF1E1E1E"/>
+            <SolidColorBrush x:Key="BackgroundPaperColor" Color="#FF2B2B2B"/>
+            <SolidColorBrush x:Key="TextPrimaryColor" Color="#FFFFFFFF"/>
+            <SolidColorBrush x:Key="TextSecondaryColor" Color="#FFBBBBBB"/>
+            <SolidColorBrush x:Key="DividerColor" Color="#1FCCCCCC"/>
+
+            <!-- Стиль елемента ListBoxItem -->
+            <Style TargetType="ListBoxItem" x:Key="ScreenListItemStyle">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Padding" Value="5"/>
+                <Setter Property="Margin" Value="0,2,0,2"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListBoxItem">
+                            <Border Name="Border" Padding="{TemplateBinding Padding}" CornerRadius="4">
+                                <ContentPresenter />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Border" Property="Background" Value="#3090CAF9"/>
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Border" Property="Background" Value="#10FFFFFF"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Кнопки на лівій панелі -->
+            <Style TargetType="Button" x:Key="SidebarButtonStyle">
+                <Setter Property="Background" Value="#3D3D3D"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Margin" Value="4"/>
+                <Setter Property="Height" Value="65"/>
+                <Setter Property="Width" Value="65"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Text="{TemplateBinding Tag}" FontSize="18" FontWeight="Bold" Margin="0,0,0,3"/>
+                                    <TextBlock Text="{TemplateBinding Content}" FontSize="9" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#4A4A4A"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Текст у Toolbar -->
+            <Style TargetType="TextBlock" x:Key="MenuText">
+                <Setter Property="Foreground" Value="{StaticResource TextPrimaryColor}"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Margin" Value="10,0,10,0"/>
+            </Style>
+
+            
+
+
+            <!-- Стиль для іконкових кнопок у Properties Panel -->
+            <Style TargetType="Button" x:Key="IconButtonStyle" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Foreground" Value="{StaticResource TextSecondaryColor}"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Padding" Value="5"/>
+                <Setter Property="Margin" Value="1"/>
+            </Style>
+        </Grid.Resources>
+
+        <!-- Головне розташування -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхні панелі -->
+        <StackPanel Grid.Row="0">
+
+            <!-- Toolbar 1 (Верхнє меню та Користувачі) -->
+            <ToolBar x:Name="ToolbarMain"
+             Background="{StaticResource BackgroundPaperColor}"
+             Height="36"
+             BorderBrush="{StaticResource DividerColor}"
+             BorderThickness="0,0,0,1">
+
+                <!-- 1. Меню -->
+                <Menu Background="Transparent"
+      Foreground="{StaticResource TextPrimaryColor}"
+      FontWeight="Bold"
+      Margin="0,0,10,0">
+                    <Menu.Resources>
+                        <!-- Основний стиль для головного меню -->
+                        <Style TargetType="MenuItem">
+                            <Setter Property="Foreground" Value="{StaticResource TextPrimaryColor}"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+
+                            <!-- Підменю (випадаючий список) -->
+                            <Setter Property="ItemContainerStyle">
+                                <Setter.Value>
+                                    <Style TargetType="MenuItem">
+                                        <!-- Текст у підменю буде темним -->
+                                        <Setter Property="Foreground" Value="Black"/>
+                                        <Setter Property="Background" Value="White"/>
+                                        <Setter Property="Padding" Value="6,2"/>
+
+                                        <!-- При наведенні -->
+                                        <Style.Triggers>
+                                            <Trigger Property="IsHighlighted" Value="True">
+                                                <Setter Property="Background" Value="#E0E0E0"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Setter.Value>
+                            </Setter>
+
+                            <!-- Для верхніх пунктів -->
+                            <Style.Triggers>
+                                <Trigger Property="IsHighlighted" Value="True">
+                                    <Setter Property="Foreground" Value="{StaticResource TextPrimaryColor}"/>
+                                    <Setter Property="Background" Value="#3A3A3A"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Menu.Resources>
+
+
+
+
+                    <MenuItem Header="_File" x:Name="MenuFile">
+                        <MenuItem Header="New"/>
+                        <MenuItem Header="Open... Ctrl+O"/>
+                        <MenuItem Header="Open local project..."/>
+                        <MenuItem Header="Open recent">
+                            <MenuItem Header="Project A"/>
+                            <MenuItem Header="Project B"/>
+                        </MenuItem>
+                        <MenuItem Header="Open backup copy..."/>
+                        <Separator/>
+                        <MenuItem Header="Close Ctrl+W"/>
+                        <MenuItem Header="Save Ctrl+S"/>
+                        <Separator/>
+                        <MenuItem Header="Collaboration"/>
+                        <MenuItem Header="Move..."/>
+                        <MenuItem Header="Rename..."/>
+                        <Separator/>
+                        <MenuItem Header="Simulate"/>
+                        <MenuItem Header="Import"/>
+                        <MenuItem Header="Export"/>
+                        <Separator/>
+                        <MenuItem Header="Project settings..."/>
+                        <MenuItem Header="Settings..."/>
+                        <Separator/>
+                        <MenuItem Header="Exit Alt+F4"/>
+                    </MenuItem>
+                    <MenuItem Header="_Edit" x:Name="MenuEdit">
+                        <MenuItem Header="Undo Ctrl+Z"/>
+                        <MenuItem Header="Redo Ctrl+Y"/>
+                        <Separator/>
+                        <MenuItem Header="Cut Ctrl+X"/>
+                        <MenuItem Header="Copy Ctrl+C"/>
+                        <MenuItem Header="Paste Ctrl+V"/>
+                        <MenuItem Header="Duplicate Ctrl+D"/>
+                        <Separator/>
+                        <MenuItem Header="Delete Delete"/>
+                        <Separator/>
+                        <MenuItem Header="Select all Ctrl+A"/>
+                        <Separator/>
+                        <MenuItem Header="Find... Ctrl+F"/>
+                        <MenuItem Header="Replace..."/>
+                        <MenuItem Header="Replace styles..."/>
+                        <Separator/>
+                        <MenuItem Header="Default styles..."/>
+                    </MenuItem>
+                    <MenuItem Header="_Arrange" x:Name="MenuArrange">
+                        <!-- Група 1: Порядок шарів -->
+                        <MenuItem Header="Bring to front Ctrl+Shift++"/>
+                        <MenuItem Header="Send to back Ctrl+Shift+↓"/>
+                        <MenuItem Header="Move forward Ctrl+↑"/>
+                        <MenuItem Header="Move backward Ctrl+↓"/>
+                        <Separator/>
+                        <!-- Група 2: Вирівнювання (Align) -->
+                        <MenuItem Header="Align left Ctrl+Alt+←"/>
+                        <MenuItem Header="Align center Ctrl+Alt+C"/>
+                        <MenuItem Header="Align right Ctrl+Alt+→"/>
+                        <MenuItem Header="Align top Ctrl+Alt+↑"/>
+                        <MenuItem Header="Align middle Ctrl+Alt+M"/>
+                        <MenuItem Header="Align bottom Ctrl+Alt+↓"/>
+                        <Separator/>
+                        <!-- Група 3: Розподіл (Distribute) -->
+                        <MenuItem Header="Distribute vertically Ctrl+Alt+V"/>
+                        <MenuItem Header="Distribute horizontally Ctrl+Alt+H"/>
+                        <Separator/>
+                        <!-- Група 4: Розмір (Match) -->
+                        <MenuItem Header="Match width"/>
+                        <MenuItem Header="Match height"/>
+                        <MenuItem Header="Match size"/>
+                        <Separator/>
+                        <!-- Група 5: Групування -->
+                        <MenuItem Header="Group Ctrl+G"/>
+                        <MenuItem Header="Create Slice"/>
+                    </MenuItem>
+                    <MenuItem Header="_View" x:Name="MenuView">
+                        <!-- Група 1: Preview & Zoom -->
+                        <MenuItem Header="Preview W"/>
+                        <MenuItem Header="Zoom in Ctrl++"/>
+                        <MenuItem Header="Zoom out Ctrl+-"/>
+                        <MenuItem Header="Zoom 100% Ctrl+0"/>
+                        <MenuItem Header="Zoom to fit Ctrl+1"/>
+                        <Separator/>
+
+                        <!-- Група 2: Guides & Rulers (з галочками) -->
+                        <MenuItem Header="Rulers Ctrl+R" IsCheckable="True" IsChecked="True"/>
+                        <MenuItem Header="Grid Ctrl+'" IsCheckable="True" IsChecked="False"/>
+                        <MenuItem Header="Snap to grid Ctrl+Shift+'" IsCheckable="True" IsChecked="False"/>
+                        <MenuItem Header="Smart guides Ctrl+Shift+U" IsCheckable="True" IsChecked="True"/>
+                        <Separator/>
+
+                        <!-- Група 3: Markers -->
+                        <MenuItem Header="View device borders" IsCheckable="True" IsChecked="True"/>
+                        <MenuItem Header="Components marked as hidden" IsCheckable="True" IsChecked="True"/>
+                        <Separator/>
+                        <MenuItem Header="Event marker" IsCheckable="True" IsChecked="True"/>
+                        <MenuItem Header="Pinned elements marker" IsCheckable="True" IsChecked="True"/>
+                        <MenuItem Header="Hidden elements marker" IsCheckable="True" IsChecked="True"/>
+                        <MenuItem Header="Locked elements marker" IsCheckable="True" IsChecked="True"/>
+                        <MenuItem Header="Missing fonts marker" IsCheckable="True" IsChecked="True"/>
+                        <MenuItem Header="Overriden elements marker" IsCheckable="True" IsChecked="True"/>
+                    </MenuItem>
+                    <MenuItem Header="_Palettes" x:Name="MenuPalettes">
+                        <MenuItem Header="Libraries" IsCheckable="True" IsChecked="True"/>
+                        <MenuItem Header="Properties" IsCheckable="True" IsChecked="True"/>
+                        <MenuItem Header="Screens" IsCheckable="True" IsChecked="True"/>
+                        <MenuItem Header="Templates"/>
+                        <MenuItem Header="Masters" IsCheckable="True" IsChecked="True"/>
+                        <MenuItem Header="Layers" IsCheckable="True" IsChecked="True"/>
+                        <MenuItem Header="Data Masters"/>
+                        <MenuItem Header="Variables"/>
+                        <MenuItem Header="CSS"/>
+                        <Separator/>
+                        <MenuItem Header="Events" IsCheckable="True" IsChecked="True"/>
+                        <MenuItem Header="Comments"/>
+                        <MenuItem Header="Requirements"/>
+                        <Separator/>
+                        <MenuItem Header="Reset workspace"/>
+                    </MenuItem>
+                    <MenuItem Header="_Help" x:Name="MenuHelp">
+                        <!-- Група 1 -->
+                        <MenuItem Header="Start tour"/>
+                        <Separator/>
+
+                        <!-- Група 2: Навчання та підтримка -->
+                        <MenuItem Header="Tutorials"/>
+                        <MenuItem Header="Community support"/>
+                        <Separator/>
+
+                        <!-- Група 3: Інформація та оновлення -->
+                        <MenuItem Header="Check for updates..."/>
+                        <MenuItem Header="Validate account..."/>
+                        <MenuItem Header="About Justinmind..."/>
+                        <MenuItem Header="Visit justinmind.com"/>
+                        <Separator/>
+
+                        <!-- Група 4: Вихід -->
+                        <MenuItem Header="Sign out..."/>
+                    </MenuItem>
+                </Menu>
+
+                <!-- 2. Іконки -->
+                <Separator Width="10" Background="Transparent"/>
+                <Button Content="▶" Style="{StaticResource IconButtonStyle}"/>
+                <Button Content="📱" Style="{StaticResource IconButtonStyle}"/>
+                <Button Content="👥" Style="{StaticResource IconButtonStyle}"/>
+                <Button Content="↻" Style="{StaticResource IconButtonStyle}"/>
+
+                <!-- Spacer між іконками та пошуком -->
+                <Rectangle Fill="Transparent" Width="20"/>
+
+                <!-- 3. Поле пошуку -->
+                <Border Width="350"
+                Height="28"
+                CornerRadius="14"
+                Background="White"
+                Margin="10,0,10,0">
+                    <TextBox Text="search"
+                     VerticalAlignment="Center"
+                     Padding="10,0,0,0"
+                     Background="Transparent"
+                     Foreground="Gray"
+                     BorderThickness="0"/>
+                </Border>
+
+                <!-- Spacer для вирівнювання праворуч -->
+                <Rectangle Fill="Transparent" Width="20"/>
+
+                <!-- 4. Кнопки праворуч -->
+                <TextBlock Text="Free plan"
+                   Foreground="{StaticResource TextPrimaryColor}"
+                   VerticalAlignment="Center"
+                   Margin="10,0"/>
+                <Button Content="Upgrade plan"
+                Background="#007BFF"
+                Foreground="White"
+                Height="28"
+                FontWeight="Bold"
+                Margin="0,0,10,0"/>
+                <Button Content="User Interface ⌄"
+                Background="#444444"
+                Foreground="White"
+                Height="28"
+                FontWeight="Bold"
+                Margin="0,0,10,0"/>
+                <Button Content="🔔" Style="{StaticResource IconButtonStyle}"/>
+                <Button Content="👤" Style="{StaticResource IconButtonStyle}"/>
+            </ToolBar>
+
+
+            <!-- Toolbar 2 (Canvas Tools) -->
+            <ToolBar x:Name="ToolbarCanvas"
+             Background="#2B2B2B"
+             Height="36"
+             BorderThickness="0">
+
+                <!-- Використовуємо Grid для нормального розтягування -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <!-- Spacer -->
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Ліва частина -->
+                    <StackPanel Orientation="Horizontal"
+                        Grid.Column="0"
+                        VerticalAlignment="Center">
+
+                        <Button Content="🏠" Style="{StaticResource IconButtonStyle}" x:Name="HomeButton"
+                        Foreground="{StaticResource TextPrimaryColor}" FontWeight="Bold"/>
+                        <Button Content="←" Style="{StaticResource IconButtonStyle}"/>
+                        <Button Content="→" Style="{StaticResource IconButtonStyle}"/>
+                        <Button Content="⤡" Style="{StaticResource IconButtonStyle}"/>
+
+                        <Separator Background="{StaticResource DividerColor}" Margin="5,0" Height="16"/>
+
+                        <Button Content="A" Style="{StaticResource IconButtonStyle}" FontWeight="Bold"/>
+                        <Button Content="⬜" Style="{StaticResource IconButtonStyle}"/>
+                        <Button Content="🖼️" Style="{StaticResource IconButtonStyle}"/>
+                        <Button Content="✋" Style="{StaticResource IconButtonStyle}"/>
+
+                        <Separator Background="{StaticResource DividerColor}" Margin="5,0" Height="16"/>
+
+                        <Button Content="+" Style="{StaticResource IconButtonStyle}"/>
+
+                        <ComboBox SelectedIndex="0"
+                          Width="80"
+                          VerticalAlignment="Center"
+                          Margin="5,0,0,0">
+                            <ComboBoxItem Content="10%"/>
+                            <ComboBoxItem Content="25%"/>
+                            <ComboBoxItem Content="50%"/>
+                            <ComboBoxItem Content="75%"/>
+                            <ComboBoxItem Content="100%"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- Права частина -->
+                    <StackPanel Orientation="Horizontal"
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Right">
+
+                        <Button Content="≡" Style="{StaticResource IconButtonStyle}"/>
+                        <Button Content="☰" Style="{StaticResource IconButtonStyle}"/>
+                        <Button Content="▤" Style="{StaticResource IconButtonStyle}"/>
+
+                        <Separator Background="{StaticResource DividerColor}" Margin="5,0" Height="16"/>
+
+                        <Button Content="▲" Style="{StaticResource IconButtonStyle}"/>
+                        <Button Content="▼" Style="{StaticResource IconButtonStyle}"/>
+
+                        <Separator Background="{StaticResource DividerColor}" Margin="5,0" Height="16"/>
+
+                        <Button Content="…" Style="{StaticResource IconButtonStyle}"/>
+                    </StackPanel>
+                </Grid>
+            </ToolBar>
+        </StackPanel>
+
+
+        <!-- Основна сітка -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="250"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Ліва панель -->
+            <Border Grid.Column="0" Background="{StaticResource BackgroundPaperColor}" 
+                    BorderBrush="{StaticResource DividerColor}" BorderThickness="0,0,1,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="10,0">
+                    <StackPanel>
+                        <DockPanel Height="30" Margin="0,5,0,10">
+                            <TextBlock Text="Libraries" Foreground="{StaticResource TextPrimaryColor}" FontWeight="Bold" Margin="0,0,10,0" VerticalAlignment="Top"/>
+                            <TextBlock Text="Layers" Foreground="{StaticResource TextSecondaryColor}" VerticalAlignment="Top"/>
+                        </DockPanel>
+
+                        <DockPanel Margin="0,0,0,10">
+                            <TextBlock Text="🔍 All" Foreground="{StaticResource TextSecondaryColor}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <Button Content="::" Foreground="{StaticResource TextPrimaryColor}" Background="Transparent" DockPanel.Dock="Right" BorderThickness="0"/>
+                            <Button Content="≡" Foreground="{StaticResource TextPrimaryColor}" Background="Transparent" DockPanel.Dock="Right" BorderThickness="0"/>
+                        </DockPanel>
+
+                        <Separator Background="{StaticResource DividerColor}" Height="1" Margin="0,-5,0,10"/>
+
+                        <TextBlock Text="BASIC" Foreground="{StaticResource TextSecondaryColor}" FontWeight="Bold" Margin="0,5,0,5" FontSize="11"/>
+                        <WrapPanel Orientation="Horizontal" ItemWidth="75" ItemHeight="75" Margin="0,0,0,10">
+                            <Button Content="Text" Tag="A" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Image" Tag="🖼️" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Button" Tag="✋" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Input text" Tag="A" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Rectangle" Tag="⬜" Style="{StaticResource SidebarButtonStyle}"/>
+                        </WrapPanel>
+
+                        <TextBlock Text="FORM FIELDS" Foreground="{StaticResource TextSecondaryColor}" FontWeight="Bold" Margin="0,15,0,5" FontSize="11"/>
+                        <WrapPanel Orientation="Horizontal" ItemWidth="75" ItemHeight="75">
+                            <Button Content="Input text" Tag="A" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Select" Tag="☰" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Date" Tag="🗓️" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="List" Tag="☰" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Multi list" Tag="☰" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="File" Tag="📁" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Check" Tag="☑️" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Radio" Tag="◯" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Check gr" Tag="☰" Style="{StaticResource SidebarButtonStyle}"/>
+                            <Button Content="Radio gr" Tag="☰" Style="{StaticResource SidebarButtonStyle}"/>
+                        </WrapPanel>
+
+                        <Separator Background="{StaticResource DividerColor}" Height="1" Margin="0,20,0,10"/>
+                        <TextBlock Text="LINES AND SHAPES" Foreground="{StaticResource TextSecondaryColor}" FontWeight="Bold" FontSize="11"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Центральна область -->
+            <!-- 4. MAIN CONTENT (Grid.Column="1") - Центральна зона -->
+            <Border Grid.Column="1" Background="{StaticResource BackgroundDefaultColor}">
+                <TabControl Background="Transparent" BorderThickness="0" Margin="0">
+                    <!-- Заголовок вкладок (Screens 1 та 4) -->
+                    <TabControl.Resources>
+                        <Style TargetType="TabItem">
+                            <Setter Property="Background" Value="{StaticResource BackgroundPaperColor}"/>
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryColor}"/>
+                            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+                            <Setter Property="Padding" Value="10,5"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="TabItem">
+                                        <Border Name="Border" Margin="0" BorderBrush="{StaticResource DividerColor}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
+                                            <ContentPresenter Name="ContentSite"
+                                                              VerticalAlignment="Center"
+                                                              HorizontalAlignment="Center"
+                                                              ContentSource="Header"
+                                                              Margin="{TemplateBinding Padding}" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Border" Property="Background" Value="{StaticResource BackgroundDefaultColor}"/>
+                                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryColor}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </TabControl.Resources>
+
+                    <!-- Вкладки -->
+                    <TabItem Header="Screen 1">
+                        <Grid>
+                            <!-- Рулетки та Canvas будуть тут -->
+                        </Grid>
+                    </TabItem>
+                    <TabItem Header="Screen 4" IsSelected="True">
+                        <Grid>
+                            <!-- 1. Визначення Grid для Рулеток та Canvas -->
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="24"/>
+                                <!-- Рулетка горизонтальна -->
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="24"/>
+                                <!-- Рулетка вертикальна -->
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- 1.1. Кутовий елемент (0, 0) -->
+                            <Border Grid.Row="0" Grid.Column="0" Background="#444444" BorderBrush="#777777" BorderThickness="0,0,1,1"/>
+
+                            <!-- 1.2. Горизонтальна Рулетка (Row 0, Column 1) -->
+                            <Border Grid.Row="0" Grid.Column="1" Background="#444444" BorderBrush="#777777" BorderThickness="0,0,0,1">
+                                <TextBlock Text="100                                200                                300                                400                                500                                600                                700                                800                                900" FontSize="10" Foreground="#BBBBBB" Margin="10,5,0,0" VerticalAlignment="Top"/>
+                            </Border>
+
+                            <!-- 1.3. Вертикальна Рулетка (Row 1, Column 0) -->
+                            <Border Grid.Row="1" Grid.Column="0" Background="#444444" BorderBrush="#777777" BorderThickness="0,1,1,0">
+                                <StackPanel HorizontalAlignment="Center" Margin="0,5,0,0">
+                                    <!-- МІТКИ ВЕРТИКАЛЬНОЇ РУЛЕТКИ -->
+                                    <TextBlock Text="100" FontSize="10" Foreground="#BBBBBB"  Margin="0,0,0,76" VerticalAlignment="Top"/>
+                                    <TextBlock Text="200" FontSize="10" Foreground="#BBBBBB"  Margin="0,0,0,76" VerticalAlignment="Top"/>
+                                    <TextBlock Text="300" FontSize="10" Foreground="#BBBBBB" Margin="0,0,0,76" VerticalAlignment="Top"/>
+                                    <TextBlock Text="400" FontSize="10" Foreground="#BBBBBB"  Margin="0,0,0,76" VerticalAlignment="Top"/>
+                                    <TextBlock Text="500" FontSize="10" Foreground="#BBBBBB"  Margin="0,0,0,76" VerticalAlignment="Top"/>
+                                    <TextBlock Text="600" FontSize="10" Foreground="#BBBBBB" Margin="0,0,0,76" VerticalAlignment="Top"/>
+                                    <TextBlock Text="700" FontSize="10" Foreground="#BBBBBB"  Margin="0,0,0,76" VerticalAlignment="Top"/>
+                                    <TextBlock Text="800" FontSize="10" Foreground="#BBBBBB"  Margin="0,0,0,76" VerticalAlignment="Top"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- 1.4. Робоче Полотно (Canvas) -->
+                            <Border Grid.Row="1" Grid.Column="1" Background="White" BorderBrush="#DDDDDD" BorderThickness="1" 
+                                    HorizontalAlignment="Left" VerticalAlignment="Top" 
+                                    Width="1266" Height="768" Margin="0">
+                                <Canvas/>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
+            </Border>
+
+            <!-- Права панель -->
+            <Border Grid.Column="2" Background="{StaticResource BackgroundPaperColor}" BorderBrush="{StaticResource DividerColor}" BorderThickness="1,0,0,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="10">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,10">
+                            <TextBlock Text="Screens" Foreground="{StaticResource TextPrimaryColor}" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                <Button Content="+" Style="{StaticResource IconButtonStyle}"/>
+                                <Button Content="🗑️" Style="{StaticResource IconButtonStyle}"/>
+                                <Button Content="☰" Style="{StaticResource IconButtonStyle}"/>
+                                <Button Content="↓" Style="{StaticResource IconButtonStyle}"/>
+                                <Button Content="↑" Style="{StaticResource IconButtonStyle}"/>
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Separator Background="{StaticResource DividerColor}" Height="1" Margin="0,0,0,5"/>
+
+                        <!-- Список екранів -->
+                        <ListBox SelectedIndex="3" Background="Transparent" BorderThickness="0"
+                                 ItemContainerStyle="{StaticResource ScreenListItemStyle}">
+                            <ListBoxItem Content="★ Screen 1" Foreground="{StaticResource TextSecondaryColor}"/>
+                            <ListBoxItem Content="📁 Screen 2" Foreground="{StaticResource TextSecondaryColor}"/>
+                            <ListBoxItem Content="📁 Screen 3" Foreground="{StaticResource TextSecondaryColor}"/>
+                            <ListBoxItem Content="📁 Screen 4" Foreground="{StaticResource TextPrimaryColor}"/>
+                        </ListBox>
+
+                        <TextBlock Text="Properties" Foreground="{StaticResource TextPrimaryColor}" FontWeight="Bold" Margin="0,15,0,0"/>
+                        <Separator Background="{StaticResource DividerColor}" Height="1" Margin="0,5,0,10"/>
+
+                        <TextBlock Text="Screen" Foreground="{StaticResource TextSecondaryColor}" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Text="1366" ToolTip="Width" Background="#444444" Foreground="White" Padding="4"/>
+                            <TextBox Grid.Column="2" Text="768" ToolTip="Height" Background="#444444" Foreground="White" Padding="4"/>
+                        </Grid>
+
+                        <TextBlock Text="Type" Foreground="{StaticResource TextSecondaryColor}" FontWeight="Bold" Margin="0,5,0,5"/>
+                        <ComboBox SelectedItem="Desktop" Background="#444444" Foreground="White">
+                            <ComboBoxItem Content="Desktop"/>
+                        </ComboBox>
+
+                        <TextBlock Text="Device" Foreground="{StaticResource TextSecondaryColor}" FontWeight="Bold" Margin="0,10,0,5"/>
+                        <ComboBox SelectedItem="Web 1366" Background="#444444" Foreground="White">
+                            <ComboBoxItem Content="Web 1366"/>
+                        </ComboBox>
+
+                        <TextBlock Text="Background" Foreground="{StaticResource TextSecondaryColor}" FontWeight="Bold" Margin="0,15,0,5"/>
+                        <DockPanel Margin="0,5,0,10">
+                            <CheckBox DockPanel.Dock="Left" Margin="0,0,5,0"/>
+                            <TextBox DockPanel.Dock="Left" Text="100%" Width="40" Background="#444444" Foreground="White" Padding="2"/>
+                            <TextBlock DockPanel.Dock="Left" Text=" - " Foreground="{StaticResource TextSecondaryColor}" VerticalAlignment="Center" Margin="5,0"/>
+                            <Slider Value="50" Minimum="0" Maximum="100" Background="#444444" Foreground="#90caf9"/>
+                        </DockPanel>
+
+                        <Button Content="Add Image" Background="#444444" Foreground="White" Height="25" Margin="0,0,0,10"/>
+
+                        <CheckBox Content="Set as initial screen" Foreground="{StaticResource TextSecondaryColor}" Margin="0,5,0,0"/>
+                        <CheckBox Content="Center screen content" Foreground="{StaticResource TextSecondaryColor}" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,46 @@
+﻿<Application x:Class="UIEditorXAML.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+
+    <Application.Resources>
+
+        <!-- КОЛЬОРИ ФОНУ -->
+        <SolidColorBrush x:Key="BackgroundDefaultColor" Color="#1E1E1E"/>
+        <!-- Основний фон (Canvas Area) -->
+        <SolidColorBrush x:Key="BackgroundPaperColor" Color="#2B2B2B"/>
+        <!-- Фон панелей (Header, Sidebar, Properties) -->
+        <SolidColorBrush x:Key="AccentColor" Color="#007bff"/>
+        <!-- Акцентний колір (Upgrade Button) -->
+
+        <!-- КОЛЬОРИ ТЕКСТУ ТА МЕЖ -->
+        <SolidColorBrush x:Key="TextPrimaryColor" Color="#FFFFFF"/>
+        <!-- Основний текст -->
+        <SolidColorBrush x:Key="TextSecondaryColor" Color="#BBBBBB"/>
+        <!-- Вторинний текст (Меню, іконки) -->
+        <SolidColorBrush x:Key="DividerColor" Color="#444444"/>
+        <!-- Колір роздільників -->
+
+        <!-- ЗАГАЛЬНІ СТИЛІ (Для застосування шрифтів та вигляду) -->
+        <Style TargetType="Window">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryColor}"/>
+            <Setter Property="Background" Value="{StaticResource BackgroundDefaultColor}"/>
+        </Style>
+
+        <Style TargetType="TextBlock" x:Key="MenuText">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryColor}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="ToolBar">
+            <Setter Property="Background" Value="{StaticResource BackgroundPaperColor}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource DividerColor}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Height" Value="36"/>
+        </Style>
+
+    </Application.Resources>
+</Application>
